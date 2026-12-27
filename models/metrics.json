@@ -1,0 +1,19 @@
+{
+  "accuracy": 0.8038,
+  "precision": 0.6476,
+  "recall": 0.5749,
+  "f1": 0.6091,
+  "baseline_accuracy": 0.7342,
+  "train_rows": 5625,
+  "test_rows": 1407,
+  "confusion_matrix": [
+    [
+      916,
+      117
+    ],
+    [
+      159,
+      215
+    ]
+  ]
+}
