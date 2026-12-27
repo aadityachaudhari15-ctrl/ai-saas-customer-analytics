@@ -1,8 +1,10 @@
 # AI SaaS Customer Analytics: Churn Analysis
 
+[![Live Streamlit App](https://img.shields.io/badge/Live%20Demo-Streamlit%20App-FF4B4B?logo=streamlit&logoColor=white)](https://ai-saas-customer-analytics-4l8st2x9fjcq5hhacha8hr.streamlit.app)
+
 An end-to-end, beginner-friendly data analytics project on the IBM Telco Customer Churn dataset.
-It covers data cleaning, EDA, SQL analysis, customer segmentation, a Power BI dashboard and a
-basic churn prediction model.
+It covers data cleaning, EDA, SQL analysis, customer segmentation, a Power BI dashboard, a
+basic churn prediction model, and a live multi-page Streamlit web app.
 
 > Note on the title: "AI" refers to the basic machine learning model (Logistic Regression)
 > used in this project. This is an analytics project, not a production AI product.
@@ -18,8 +20,8 @@ risk segments, and train a basic model that predicts whether a customer will chu
 - Target column: Churn (Yes / No)
 
 ## Tools Used
-Python (Pandas, Matplotlib, Seaborn, scikit-learn), Jupyter Notebook, MySQL Workbench (SQL),
-Power BI Desktop
+Python (Pandas, NumPy, Matplotlib, Seaborn, scikit-learn, joblib), Streamlit, Jupyter Notebook,
+MySQL Workbench (SQL), Power BI Desktop
 
 ## Project Structure
 ```
@@ -27,11 +29,17 @@ AI_SaaS_Customer_Analytics/
 |-- data/
 |   |-- raw/          original Kaggle file
 |   |-- cleaned/      cleaned and segmented CSV files
+|-- models/           saved model, scaler, feature columns and metrics.json
 |-- notebooks/        01_data_cleaning, 02_eda, 03_segmentation, 04_churn_model
+|-- pages/            Churn Analysis, Customer Segmentation, Churn Prediction, Business Insights
 |-- sql/              telco_churn_queries.sql
 |-- powerbi/          Churn_dashboard.pbix
 |-- images/           charts and dashboard screenshot
 |-- docs/             interview_qa.pdf
+|-- .streamlit/       config.toml (custom dark navy theme)
+|-- app.py            Streamlit entry point (Business Overview)
+|-- config.py         shared paths, theme colors and segment settings
+|-- utils.py          cached data/model loaders and prediction helper
 |-- requirements.txt
 |-- README.md
 ```
@@ -138,6 +146,15 @@ Confusion matrix (rows = actual, columns = predicted; order: Stayed, Left):
 The model is better than the baseline, but it is a basic model. It found 215 of the 374 customers
 who left (recall 57.49%) and missed 159.
 
+## 7. Interactive Streamlit Dashboard
+Live app: [https://ai-saas-customer-analytics-4l8st2x9fjcq5hhacha8hr.streamlit.app](https://ai-saas-customer-analytics-4l8st2x9fjcq5hhacha8hr.streamlit.app)
+
+- **Business Overview (`app.py`):** KPI cards, active vs churned donut chart, monthly revenue lost, and profile comparison.
+- **Churn Analysis (`pages/1_Churn_Analysis.py`):** Live sidebar filters and interactive charts for Contract, Internet Service, Payment Method, Tenure, and Monthly Charges.
+- **Customer Segmentation (`pages/2_Customer_Segmentation.py`):** Low/Medium/High Risk metrics, Score 0–4 breakdown, and filterable retention priority table with CSV export.
+- **Churn Prediction (`pages/3_Churn_Prediction.py`):** Live customer churn simulator powered by `utils.predict_churn()` plus model metrics and confusion matrix loaded from `models/metrics.json`.
+- **Business Insights (`pages/4_Business_Insights.py`):** Key findings, interactive what-if revenue recovery simulator, pilot recommendations, and limitations.
+
 ## Limitations
 - Public sample dataset, not a real company's internal data.
 - Findings show association, not cause.
@@ -145,10 +162,15 @@ who left (recall 57.49%) and missed 159.
 - Segment rules were chosen from patterns in the same dataset.
 
 ## How to Run
-1. Install Python and Jupyter Notebook.
+1. Install Python (3.12 recommended).
 2. `pip install -r requirements.txt`
-3. Open the notebooks in order (01 to 04). Notebooks 01 and 02 use paths relative to the project
-   folder; notebooks 03 and 04 find the data folder automatically.
+3. Run the Streamlit dashboard:
+   ```bash
+   streamlit run app.py
+   ```
+4. To re-run the notebooks, install `jupyter`, `ipykernel`, `matplotlib`, and `seaborn`, then open
+   notebooks 01 to 04 in order. Notebooks 01 and 02 use paths relative to the project folder;
+   notebooks 03 and 04 find the data folder automatically.
 
 ## Author
 Aaditya Chaudhari
