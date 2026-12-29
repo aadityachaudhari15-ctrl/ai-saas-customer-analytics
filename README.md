@@ -35,7 +35,7 @@ AI_SaaS_Customer_Analytics/
 |-- sql/              telco_churn_queries.sql
 |-- powerbi/          Churn_dashboard.pbix
 |-- images/           charts and dashboard screenshot
-|-- docs/             interview_qa.pdf
+|-- docs/             business_summary.md, data_dictionary.md
 |-- .streamlit/       config.toml (custom dark navy theme)
 |-- app.py            Streamlit entry point (Business Overview)
 |-- config.py         shared paths, theme colors and segment settings
