@@ -39,7 +39,11 @@ def group_rate(mask: pd.Series) -> tuple[int, int, float]:
 mtm_n, mtm_ch, mtm_rate = group_rate(df["Contract"] == "Month-to-month")
 two_n, two_ch, two_rate = group_rate(df["Contract"] == "Two year")
 ec_n, ec_ch, ec_rate = group_rate(df["PaymentMethod"] == "Electronic check")
+auto_n, auto_ch, auto_rate = group_rate(
+    df["PaymentMethod"].isin(["Bank transfer (automatic)", "Credit card (automatic)"])
+)
 cc_n, cc_ch, cc_rate = group_rate(df["PaymentMethod"] == "Credit card (automatic)")
+bt_n, bt_ch, bt_rate = group_rate(df["PaymentMethod"] == "Bank transfer (automatic)")
 new_n, new_ch, new_rate = group_rate(df["tenure"] <= 12)
 fiber_n, fiber_ch, fiber_rate = group_rate(df["InternetService"] == "Fiber optic")
 high_n, high_ch, high_rate = group_rate(df["risk_segment"] == "High Risk")
@@ -65,11 +69,15 @@ f1.metric(
 f2.metric(
     "Electronic check",
     f"{ec_rate:.2f}%",
-    delta=f"vs {cc_rate:.1f}% auto-pay",
+    delta=f"vs {auto_rate:.1f}% auto-pay",
     delta_color="off",
     border=True,
     height="stretch",
-    help=f"{ec_ch:,} of {ec_n:,} electronic check users churned vs {cc_rate:.2f}% for automatic credit card.",
+    help=(
+        f"{ec_ch:,} of {ec_n:,} electronic check users churned vs "
+        f"{auto_ch:,} of {auto_n:,} combined automatic payments "
+        f"(Bank transfer: {bt_rate:.2f}%, Credit card: {cc_rate:.2f}%)."
+    ),
 )
 f3.metric(
     "0–12 mo tenure",
