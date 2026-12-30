@@ -20,8 +20,8 @@ risk segments, and train a basic model that predicts whether a customer will chu
 - Target column: Churn (Yes / No)
 
 ## Tools Used
-Python (Pandas, NumPy, Matplotlib, Seaborn, scikit-learn, joblib), Streamlit, Jupyter Notebook,
-MySQL Workbench (SQL), Power BI Desktop
+Python (Pandas, NumPy, Matplotlib, Seaborn, scikit-learn, joblib), Streamlit (Apache ECharts),
+Jupyter Notebook, MySQL Workbench (SQL), Power BI Desktop
 
 ## Project Structure
 ```
@@ -37,6 +37,8 @@ AI_SaaS_Customer_Analytics/
 |-- images/           charts and dashboard screenshot
 |-- docs/             business_summary.md, data_dictionary.md
 |-- .streamlit/       config.toml (custom dark navy theme)
+|-- .gitattributes    excludes notebooks from GitHub language stats
+|-- .gitignore        ignores venv, cache and notebook checkpoints
 |-- app.py            Streamlit entry point (Business Overview)
 |-- config.py         shared paths, theme colors and segment settings
 |-- utils.py          cached data/model loaders and prediction helper
